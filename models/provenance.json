@@ -1,0 +1,10 @@
+{
+  "repository": "HasanKabir23/Yolov26s-DeepFashion2",
+  "revision": "670bd8b4a9a94c687c85df0b1376497c40a3759b",
+  "license_declared_by_author": "apache-2.0",
+  "sha256": "485bc106721febbd82fe24297e12a9fb49a435a552afff1e6b76308716555f76",
+  "source": "https://huggingface.co/HasanKabir23/Yolov26s-DeepFashion2",
+  "license_in_onnx_metadata": "AGPL-3.0",
+  "architecture_in_onnx_metadata": "YOLO26n-seg",
+  "note": "Model card declares Apache-2.0, but embedded ONNX metadata declares AGPL-3.0. Confirm applicable terms before commercial distribution."
+}

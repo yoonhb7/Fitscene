@@ -1,0 +1,17 @@
+.git
+.venv
+.server-deps
+node_modules
+dist
+data
+artifacts
+.env
+*.sqlite*
+__pycache__
+*.pyc
+fitscene_korean_photoreal_vrms (1)
+models/mh_assets
+tests
+docs
+tools
+vendor

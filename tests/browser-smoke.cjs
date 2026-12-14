@@ -1,0 +1,56 @@
+const { chromium }=require(process.env.FITSCENE_PLAYWRIGHT || 'playwright');
+const path=require('node:path');
+const fs=require('node:fs');
+let activeBrowser;
+(async()=>{
+ const out=path.resolve('artifacts');fs.mkdirSync(out,{recursive:true});
+ const browser=await chromium.launch({headless:true,executablePath:process.env.FITSCENE_CHROME || 'C:/Program Files/Google/Chrome/Application/chrome.exe',args:['--no-sandbox','--disable-dev-shm-usage']});
+ activeBrowser=browser;
+ const context=await browser.newContext({viewport:{width:1440,height:1100},deviceScaleFactor:1});const page=await context.newPage();
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto('http://127.0.0.1:8787',{waitUntil:'networkidle'});
+ await page.getByRole('heading',{name:'오늘은, 어떤 나로 나갈까요?'}).waitFor();
+ await page.waitForTimeout(1600);await page.screenshot({path:path.join(out,'01-today-desktop.png'),fullPage:true});
+ console.log('initial',await page.locator('canvas').count(),'canvas',await page.locator('.outfit-option').count(),'outfits');
+ for(const label of ['나의 옷장','옷 등록','3D 피팅룸','구매 매칭','코디 캘린더','나의 취향']){
+  await page.getByRole('button',{name:label,exact:true}).click();await page.waitForTimeout(500);
+  const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth+2);if(overflow)throw Error(label+' horizontal overflow');
+  console.log('route',label,'ok');
+ }
+ await page.getByRole('button',{name:'나의 옷장',exact:true}).click();
+ await page.getByLabel('옷 검색').fill('체크');if(await page.locator('.garment-card').count()!==2)throw Error('wardrobe search failed');
+ await page.getByLabel('옷 검색').fill('');
+ await page.getByRole('button',{name:'옷 등록',exact:true}).click();
+ await page.getByRole('button',{name:'옷장 전체',exact:true}).click();
+ await page.locator('input[type=file]').first().setInputFiles(path.resolve('public/assets/closet.png'));
+ await page.locator('.upload-preview .detection-box').first().waitFor();
+ await page.locator('.upload-preview .detection-box').first().click();
+ await page.getByLabel('이름',{exact:true}).fill('테스트 옷장 의류');
+ await page.getByRole('button',{name:'나의 옷장에 저장',exact:true}).click();
+ await page.getByRole('button',{name:'나의 옷장',exact:true}).click();
+ await page.getByLabel('옷 검색').fill('테스트 옷장 의류');
+ await page.getByRole('heading',{name:'테스트 옷장 의류',exact:true}).waitFor();
+ console.log('actual YOLO photo regions and registration ok');
+ await page.getByLabel('옷 검색').fill('');
+ await page.getByRole('button',{name:'새 옷 등록',exact:true}).click();
+
+ await page.locator('input[type=file]').first().setInputFiles(path.resolve('public/assets/products.png'));
+ await page.getByLabel('이름',{exact:true}).fill('테스트 등록 의류');
+ await page.getByRole('button',{name:'나의 옷장에 저장',exact:true}).click();
+ await page.getByLabel('옷 검색').fill('테스트 등록');await page.getByRole('heading',{name:'테스트 등록 의류',exact:true}).waitFor();
+ await page.getByText('기기에 저장됨',{exact:true}).waitFor();
+ await page.reload({waitUntil:'networkidle'});
+ await page.getByRole('button',{name:'나의 옷장',exact:true}).click();await page.getByLabel('옷 검색').fill('테스트 등록');await page.getByRole('heading',{name:'테스트 등록 의류',exact:true}).waitFor();console.log('upload and IndexedDB persistence ok');
+ await page.getByRole('button',{name:'오늘의 코디',exact:true}).click();
+ await page.getByRole('button',{name:'이 코디로 나갈래요',exact:false}).click();
+ await page.getByLabel('일정 이름',{exact:true}).fill('브라우저 검증 약속');
+ await page.getByRole('button',{name:'코디 확정·의류 예약',exact:true}).click();
+ await page.getByText('브라우저 검증 약속',{exact:true}).first().waitFor();console.log('reservation workflow ok');
+ await page.getByRole('button',{name:'오늘의 코디',exact:true}).click();
+ await page.setViewportSize({width:390,height:844});await page.waitForTimeout(600);await page.screenshot({path:path.join(out,'02-today-mobile.png'),fullPage:true});
+ const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth+2);if(overflow)throw Error('mobile horizontal overflow');
+ await page.getByLabel('메뉴 열기').click();await page.getByRole('button',{name:'3D 피팅룸',exact:true}).click();
+ await page.waitForTimeout(600);await page.screenshot({path:path.join(out,'03-fitting-mobile.png'),fullPage:true});
+ if(errors.length)throw Error('Browser errors: '+errors.join('; '));
+ console.log('mobile and console clean');await browser.close();
+})().catch(async e=>{console.error(e);await activeBrowser?.close();process.exitCode=1});

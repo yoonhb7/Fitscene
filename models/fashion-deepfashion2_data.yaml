@@ -1,0 +1,24 @@
+# DeepFashion2 — YOLO Training Config
+# Images and labels in /kaggle/working/
+
+path: /kaggle/working
+
+train: Images/train
+val: Images/val
+
+nc: 13
+
+names:
+  0: short_sleeve_top
+  1: long_sleeve_top
+  2: short_sleeve_outwear
+  3: long_sleeve_outwear
+  4: vest
+  5: sling
+  6: shorts
+  7: trousers
+  8: skirt
+  9: short_sleeve_dress
+  10: long_sleeve_dress
+  11: vest_dress
+  12: sling_dress

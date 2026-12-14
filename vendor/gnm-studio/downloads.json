@@ -1,0 +1,47 @@
+[
+  {
+    "url": "https://raw.githubusercontent.com/Saganaki22/GNM-Studio/b8763ba4d67d45c03830da78fc504fb742a32e33/public/models/gnm_head_runtime.glb",
+    "file": "public/models/face/gnm_head_runtime.glb",
+    "sha256": "0b6882fc61d245f1b68205db22a52a5dda1e6974322ec76e70a788a401500c16"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/Saganaki22/GNM-Studio/b8763ba4d67d45c03830da78fc504fb742a32e33/public/models/gnm_head_runtime.json",
+    "file": "public/models/face/gnm_head_runtime.json",
+    "sha256": "108dd87af4649eeef0d9e90f5fd1e7974a9ca54b0e520686b3cf85767a9f2814"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/Saganaki22/GNM-Studio/b8763ba4d67d45c03830da78fc504fb742a32e33/public/models/gnm_custom_head_fit.json",
+    "file": "public/models/face/gnm_custom_head_fit.json",
+    "sha256": "bba046ee356cd26bfbbf6e9fd02d0eb943e9ec8df6f7de00cd710218c3af80de"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/Saganaki22/GNM-Studio/b8763ba4d67d45c03830da78fc504fb742a32e33/webapp-assets/models/gnm_identity_basis.gni.gz",
+    "file": "public/models/face/gnm_identity_basis.gni.gz",
+    "sha256": "78523e1ba06ffcba3aadb976c6f8e929950f8f44c64e472ea227c595d93b564a"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/Saganaki22/GNM-Studio/b8763ba4d67d45c03830da78fc504fb742a32e33/public/models/face_landmarker.task",
+    "file": "public/models/face/face_landmarker.task",
+    "sha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/Saganaki22/GNM-Studio/b8763ba4d67d45c03830da78fc504fb742a32e33/src/lib/gnmAnatomy.ts",
+    "file": "vendor/gnm-studio/src/lib/gnmAnatomy.ts",
+    "sha256": "b14015746440dc350a62a5ec64fc215f88b412ad08f708b2ce75c927921d45b0"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/Saganaki22/GNM-Studio/b8763ba4d67d45c03830da78fc504fb742a32e33/src/features/gnm/useGnmRuntime.ts",
+    "file": "vendor/gnm-studio/src/features/gnm/useGnmRuntime.ts",
+    "sha256": "def060cec13594b465c74290f492bea44fe8df302cb9dbb9cf3ae82f299c1a65"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/Saganaki22/GNM-Studio/b8763ba4d67d45c03830da78fc504fb742a32e33/src/components/Stage.tsx",
+    "file": "vendor/gnm-studio/src/components/Stage.tsx",
+    "sha256": "97435e26fce194c14479d1439cc89f3e3da62029ec1707d329c592c35bd85a98"
+  },
+  {
+    "url": "https://raw.githubusercontent.com/Saganaki22/GNM-Studio/b8763ba4d67d45c03830da78fc504fb742a32e33/src/lib/skinMaterial.ts",
+    "file": "vendor/gnm-studio/src/lib/skinMaterial.ts",
+    "sha256": "5054f5ccf67da8bdfc771cb16e13ae82a53b27a829c33cdbfe93dfc29b5be7d9"
+  }
+]

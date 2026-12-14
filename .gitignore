@@ -1,0 +1,23 @@
+node_modules/
+.pnpm-store/
+dist/
+.sites-workflow/
+.openai/*.lock
+.venv/
+.server-deps/
+*.tsbuildinfo
+artifacts/
+models/*.onnx
+!models/fashion.onnx
+models/*.pt
+models/mh_assets/
+__pycache__/
+*.pyc
+data/
+*.sqlite*
+test-results/
+.env
+*.local
+vendor/gnm-studio/assets/*.glb
+fitscene_korean_photoreal_vrms (1)/
+새 텍스트 문서.txt

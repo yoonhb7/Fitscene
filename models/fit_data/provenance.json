@@ -1,0 +1,38 @@
+{
+  "generated_at": "2026-12-11T16:31:08.475807+00:00",
+  "papers": [
+    "Gordon, C. C. et al. (2014). 2012 Anthropometric Survey of U.S. Army Personnel (ANSUR II). US Army Natick.",
+    "Misra, R., Wan, M., & McAuley, J. (2018). Decomposing Fit Semantics for Product Size Recommendation in Metric Spaces. ACM RecSys 2018.",
+    "Jia, M. et al. (2020). Fashionpedia: Ontology, Segmentation, and an Attribute Localization Dataset. ECCV 2020.",
+    "KATS SizeKorea 8th National Anthropometric Survey (2020-2021) & KS K 0050 / KS K 0051."
+  ],
+  "datasets": {
+    "ansur_ii_male": {
+      "file": "ansur_ii_male.csv",
+      "rows": 4082,
+      "sha256": "0547aea0170e5293de519389981135e75803f02e6d40c77ace740decc0caac64"
+    },
+    "ansur_ii_female": {
+      "file": "ansur_ii_female.csv",
+      "rows": 1986,
+      "sha256": "ed7e800aa97a4d42f8286b988be2fe1883a2e789588169db959864b707d1757a"
+    },
+    "modcloth": {
+      "file": "modcloth_final_data.json.gz",
+      "rows": 82790,
+      "sha256": "fff2a84a667bcf015b4cbe3baad7614476e43f5e58e1eb089403da3f551c8fcb"
+    },
+    "renttherunway": {
+      "file": "renttherunway_final_data.json.gz",
+      "rows": 192544,
+      "sha256": "c24b32298c8732521fa19fcd216401f609f170bbfccf3359c038f803c711c7ae"
+    },
+    "fashionpedia_taxonomy": {
+      "file": "fashionpedia_taxonomy.json",
+      "sha256": "ec1a719ea718b866b04010aaa45b508977d8f4494794c5497f7fbc428391cb59"
+    }
+  },
+  "compiled_file": "fit_benchmark.json",
+  "compiled_bytes": 115836,
+  "hw_cohort_count": 437
+}
